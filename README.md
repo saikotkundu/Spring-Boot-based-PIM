@@ -38,5 +38,5 @@ This side project was developed as part of the CSC4163 Advanced Programming with
 ### Installation
 1. Clone the repository:
 ```bash
-git clone https://github.com/CodePoint-46615/Product-Inventory-Manager.git
+git clone https://github.com/saikotkundu/Product-Inventory-Manager.git
 cd Product-Inventory-Manager
