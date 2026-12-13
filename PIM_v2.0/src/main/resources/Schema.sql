@@ -1,0 +1,69 @@
+-- CREATE TABLE products (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     productCategory VARCHAR(100) DEFAULT NULL,
+--     productName VARCHAR(100) DEFAULT NULL,
+--     expDate DATE DEFAULT NULL,
+--     price DOUBLE DEFAULT NULL
+-- );
+--
+-- CREATE TABLE users (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     username VARCHAR(50) UNIQUE NOT NULL,
+--     password VARCHAR(100) NOT NULL,
+--     role ENUM('ADMIN', 'USER') NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+--
+-- CREATE TABLE wishlist (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     user_id BIGINT NOT NULL,
+--     product_id BIGINT NOT NULL,
+--     added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+--     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+--     UNIQUE KEY (user_id, product_id)  -- Prevents duplicate wishlist entries
+-- );
+--
+-- CREATE TABLE cart (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     user_id INT NOT NULL,
+--     product_id INT NOT NULL,
+--     quantity INT NOT NULL DEFAULT 1,
+--     added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+--     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+--     UNIQUE KEY (user_id, product_id)  -- Ensures one cart entry per product per user
+-- );
+
+-- CREATE TABLE invoice (
+--     id INT PRIMARY KEY AUTO_INCREMENT,
+--     order_id INT NOT NULL,
+--     user_id INT NOT NULL,
+--     issue_date TIMESTAMP,
+--     total_amount DECIMAL(10,2),
+--     discount_applied DECIMAL(10,2),
+--     final_amount DECIMAL(10,2),
+
+--     FOREIGN KEY (order_id) REFERENCES cart(id) on DELETE CASCADE,
+--     FOREIGN KEY (user_id) REFERENCES user(id) on DELETE CASCADE
+-- );
+
+-- CREATE TABLE orders (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     user_id INT NOT NULL,
+--     order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+-- );
+
+
+-- CREATE TABLE invoice_items (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     order_id INT NOT NULL,
+--     product_id INT NOT NULL,
+--     quantity INT NOT NULL,
+--     price DOUBLE NOT NULL,
+--     discount DOUBLE NOT NULL,
+--     total DOUBLE NOT NULL,
+--     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+--     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+-- );

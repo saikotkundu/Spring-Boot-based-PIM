@@ -23,6 +23,7 @@ public class ProductService {
     public List<Product> getAll(){
         return productRepository.getAll();
     }
+
     public void saveByOne(Product product){
         productRepository.insertProductOne(product);
     }
